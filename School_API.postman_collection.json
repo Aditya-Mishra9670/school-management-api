@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "School Management REST API",
+    "_postman_id": "b9c2a9a1-1234-4cde-9a11-abcdef123456",
+    "description": "APIs for adding schools and listing schools sorted by proximity.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://school-assignment-five.vercel.app"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"School Management API is running.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ABC School\",\n  \"address\": \"Lucknow, India\",\n  \"latitude\": 26.8467,\n  \"longitude\": 80.9462\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/addSchool",
+          "host": ["{{base_url}}"],
+          "path": ["addSchool"]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {},
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully.\",\n  \"data\": {\n    \"id\": 1\n  }\n}"
+        },
+        {
+          "name": "Validation Error",
+          "originalRequest": {},
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": false,\n  \"message\": \"Latitude is required and must be between -90 and 90.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Schools (By Proximity)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/listSchools?latitude=26.85&longitude=80.95",
+          "host": ["{{base_url}}"],
+          "path": ["listSchools"],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "26.85"
+            },
+            {
+              "key": "longitude",
+              "value": "80.95"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Schools fetched successfully.\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"ABC School\",\n      \"address\": \"Lucknow, India\",\n      \"latitude\": 26.8467,\n      \"longitude\": 80.9462,\n      \"distance\": 0.53\n    }\n  ]\n}"
+        },
+        {
+          "name": "Validation Error",
+          "originalRequest": {},
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": false,\n  \"message\": \"Latitude and longitude query params are required.\"\n}"
+        }
+      ]
+    }
+  ]
+}
